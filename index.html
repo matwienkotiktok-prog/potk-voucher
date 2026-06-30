@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POTOK CASH</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#ececec;
+}
+
+.page{
+    width:100%;
+    height:100vh;
+    display:none;
+}
+
+.active{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.page1{
+    background:#efefef;
+}
+
+.container{
+    text-align:center;
+}
+
+.logo{
+    width:220px;
+    margin-bottom:40px;
+}
+
+.red-btn{
+    background:#d70000;
+    color:white;
+    border:none;
+    border-radius:25px;
+    padding:15px 40px;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+.card{
+    background:white;
+    width:360px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card h3{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+}
+
+.green-btn{
+    background:#27d6a1;
+    color:white;
+    border:none;
+    padding:15px;
+    width:100%;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page page1 active" id="page1">
+
+    <div class="container">
+
+        <img class="logo" src="logo.jpg">
+
+        <button class="red-btn"
+                onclick="openForm()">
+            Войти / Зарегистрироваться
+        </button>
+
+    </div>
+
+</div>
+
+<div class="page" id="page2">
+
+    <div class="card">
+
+        <h3>
+            ON-LINE CERTIFICATION AND
+            AUTHORIZATION SERVICE
+        </h3>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email">
+
+        <input
+            type="text"
+            id="fio"
+            placeholder="Пароль">
+
+        <button
+            class="green-btn"
+            onclick="sendData()">
+            ВХОД
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function openForm(){
+    document.getElementById('page1')
+        .classList.remove('active');
+
+    document.getElementById('page2')
+        .classList.add('active');
+}
+
+function sendData(){
+
+    let email =
+        document.getElementById('email').value;
+
+    let fio =
+        document.getElementById('fio').value;
+
+    Telegram.WebApp.sendData(
+        JSON.stringify({
+            email: email,
+            fio: fio
+        })
+    );
+
+    Telegram.WebApp.close();
+}
+
+</script>
+
+</body>
+</html>
